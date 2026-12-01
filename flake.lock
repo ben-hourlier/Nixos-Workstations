@@ -44,11 +44,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1795799366,
-        "narHash": "sha256-yWkBYNyuGmd9zZZ8bAgtNM4l7Pw0m38H784yjLHukPQ=",
+        "lastModified": 1796035215,
+        "narHash": "sha256-FhP4oM5XmIeqVjSp7fL38vwnTB6YZV/vl3hW25N9zIU=",
         "owner": "bhr-tools",
         "repo": "Focus",
-        "rev": "c0e82bb60853f38287104a11ac2141b619d4aa43",
+        "rev": "053e0ddde262a3b788bcf7b15ef8ff02ffae18ef",
         "type": "github"
       },
       "original": {

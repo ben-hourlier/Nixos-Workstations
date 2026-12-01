@@ -87,7 +87,8 @@ Scope {
         radius: Theme.radius
         color: Theme.overlay
         border.width: 1
-        border.color: critical ? Theme.love : Theme.highlightMed
+        // Darker than the wallpaper so a beige card stays visible on beige.
+        border.color: critical ? Theme.love : Theme.subtle
 
         function restartTimer(): void {
             const ms = modelData.expireTimeout;

@@ -22,6 +22,20 @@ Singleton {
     readonly property int percent: snapshot.percent ?? 0
     readonly property color color: snapshot.color || "#9ccfd8"
 
+    // alert_id of the last phase end seen; -1 until the first snapshot, so
+    // an alert already pending at startup does not ring again.
+    property real lastAlert: -1
+
+    // A phase just ended on the server: ring here (the focus CLI only
+    // shows the notification; its sound path no longer exists).
+    onSnapshotChanged: {
+        const id = snapshot.alert_id ?? 0;
+        if (lastAlert >= 0 && id > lastAlert)
+            Quickshell.execDetached(["pw-play", Quickshell.env("HOME") + "/.config/quickshell/sounds/deepwork-alarm.mp3"]);
+        if (!offline)
+            lastAlert = id;
+    }
+
     function run(...args): void {
         Quickshell.execDetached(["focus", ...args]);
     }
