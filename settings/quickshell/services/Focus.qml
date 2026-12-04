@@ -28,12 +28,16 @@ Singleton {
 
     // A phase just ended on the server: ring here (the focus CLI only
     // shows the notification; its sound path no longer exists).
+    // Read snapshot.status, not `offline`: that binding may not be updated
+    // yet here, and an offline line would reset lastAlert to 0 and ring the
+    // last alert again when the network comes back.
     onSnapshotChanged: {
+        if (snapshot.status === "offline")
+            return;
         const id = snapshot.alert_id ?? 0;
         if (lastAlert >= 0 && id > lastAlert)
             Quickshell.execDetached(["pw-play", Quickshell.env("HOME") + "/.config/quickshell/sounds/deepwork-alarm.mp3"]);
-        if (!offline)
-            lastAlert = id;
+        lastAlert = id;
     }
 
     function run(...args): void {
