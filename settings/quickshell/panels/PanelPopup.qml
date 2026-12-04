@@ -15,17 +15,20 @@ PanelWindow {
     required property PanelWindow bar
     property string current: ""
 
-    // Centred under its bar item, kept inside the screen. mapToItem is not
-    // tracked, so the geometry it depends on is read explicitly: moving the
-    // bar to another screen lays it out again, and the panel must follow.
+    // Under its bar item, kept inside the screen: centred, except in the left
+    // half where it starts at the item's left edge, which stays put when the
+    // item's text (the media title) changes width. mapToItem is not tracked,
+    // so the geometry it depends on is read explicitly: moving the bar to
+    // another screen lays it out again, and the panel must follow.
     readonly property real panelX: {
         const item = Ui.items[current] ?? null;
         const width = loader.item?.implicitWidth ?? 0;
         if (!item || current === "" || layer.width <= 0 || bar.width <= 0)
             return Theme.gap;
         void [item.x, item.width, item.parent?.x, item.parent?.width];
-        const center = Theme.gap + item.mapToItem(null, 0, 0).x + item.width / 2;
-        return Math.max(Theme.gap, Math.min(layer.width - width - Theme.gap, center - width / 2));
+        const left = Theme.gap + item.mapToItem(null, 0, 0).x;
+        const x = left < bar.width / 2 ? left : left + item.width / 2 - width / 2;
+        return Math.max(Theme.gap, Math.min(layer.width - width - Theme.gap, x));
     }
 
     screen: bar.screen

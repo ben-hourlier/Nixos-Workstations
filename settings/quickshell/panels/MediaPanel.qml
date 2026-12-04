@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import qs.common
 import qs.components
 import qs.services
@@ -6,7 +8,8 @@ import Quickshell.Widgets
 import QtQuick
 import QtQuick.Layouts
 
-// Album art, track, progress and transport controls.
+// The main player (the one the media keys drive) with album art, progress and
+// transport controls, then one compact line per other player.
 Panel {
     id: root
 
@@ -134,6 +137,50 @@ Panel {
         text: root.player?.identity ?? ""
         color: Theme.muted
         font.pixelSize: Theme.smallSize
+    }
+
+    SectionLabel {
+        visible: Media.others.length > 0
+        text: "Also playing"
+    }
+
+    Repeater {
+        model: Media.others
+
+        delegate: ListRow {
+            id: other
+
+            required property MprisPlayer modelData
+
+            clickable: false
+            icon: modelData.isPlaying ? "play_arrow" : "pause"
+            text: modelData.trackTitle || modelData.identity
+            detail: [modelData.trackArtist, modelData.identity].filter(s => s && s !== other.text).join("  ·  ")
+
+            IconButton {
+                icon: "skip_previous"
+                size: 26
+                filled: true
+                enabled: other.modelData.canGoPrevious
+                onClicked: other.modelData.previous()
+            }
+
+            IconButton {
+                icon: other.modelData.isPlaying ? "pause" : "play_arrow"
+                size: 26
+                filled: true
+                enabled: other.modelData.canTogglePlaying
+                onClicked: other.modelData.togglePlaying()
+            }
+
+            IconButton {
+                icon: "skip_next"
+                size: 26
+                filled: true
+                enabled: other.modelData.canGoNext
+                onClicked: other.modelData.next()
+            }
+        }
     }
 
     // MPRIS does not push position updates: poll while playing.
