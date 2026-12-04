@@ -81,6 +81,8 @@
       wold = "wol 2c:f0:5d:aa:98:13";
 
       # --- Specific ---
+      tu = "sudo tailscale up";
+      td = "sudo tailscale down";
       ndf = "nix run github:jarvis-ed1th/expense-report-creator";
       vpn = "sudo vpnc n7-vpn.conf";
       vpnd = "sudo vpnc-disconnect";
