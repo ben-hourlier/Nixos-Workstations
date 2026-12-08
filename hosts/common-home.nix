@@ -58,6 +58,13 @@
     extraConfig = ''
       source = ~/.config/hypr/main.conf
     '';
+    # The systemd user manager outlives a logout. A service that failed between two
+    # sessions (start limit hit) would stay down in the next one: clear failures first.
+    systemd.extraCommands = [
+      "systemctl --user stop hyprland-session.target"
+      "systemctl --user reset-failed"
+      "systemctl --user start hyprland-session.target"
+    ];
   };
 
   xdg.portal.enable = lib.mkForce false;

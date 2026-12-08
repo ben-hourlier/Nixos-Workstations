@@ -12,8 +12,10 @@
   systemd.user.services.polkit-gnome-authentication-agent-1 = {
     Unit = {
       Description = "polkit-gnome-authentication-agent-1";
-      Wants = [ "graphical-session.target" ];
       After = [ "graphical-session.target" ];
+      # Stops with the session. "Wants" made each restart after a logout pull the
+      # session target back up, before the new compositor existed.
+      PartOf = [ "graphical-session.target" ];
     };
     Install.WantedBy = [ "graphical-session.target" ];
     Service = {
@@ -45,6 +47,16 @@
   systemd.user.services.cliphist.Service.RestartSec = 2;
   systemd.user.services.cliphist-images.Unit.StartLimitIntervalSec = 0;
   systemd.user.services.cliphist-images.Service.RestartSec = 2;
+
+  # Same trap for the bar and launcher: after a logout, Quickshell restarted with no
+  # compositor, hit the start limit, and the next login showed a black screen with no
+  # launcher. PartOf stops it with the session (no restart loop between two logins) and
+  # starts it again with the new session's environment.
+  systemd.user.services.quickshell = {
+    Unit.PartOf = [ "graphical-session.target" ];
+    Unit.StartLimitIntervalSec = 0;
+    Service.RestartSec = 2;
+  };
 
   # Using udisks2 to automatically mount external drives when pluged
   services.udiskie = {
