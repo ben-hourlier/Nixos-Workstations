@@ -10,6 +10,7 @@
 {
   extensions = with ext; [
     ms-python.python
+    ms-python.vscode-pylance # language server: completion, go to definition, errors
   ];
 
   userSettings = {
