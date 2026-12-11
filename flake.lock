@@ -235,11 +235,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793784570,
-        "narHash": "sha256-gfS5IM58y4t2BfrHaLEG+zCLl5Xmjc7Le3/QBVdohcU=",
+        "lastModified": 1796992621,
+        "narHash": "sha256-jIENgDEDHcIX5jvo+ePrKOdMsd9NvWNsRSWvb5st1nQ=",
         "owner": "bhr-tools",
         "repo": "Workspace-Manager",
-        "rev": "78e437a843cdb479221361f90619a60bc8185d79",
+        "rev": "ef4b18a8e1f2d18970817cf92721b727a64bdc07",
         "type": "github"
       },
       "original": {
