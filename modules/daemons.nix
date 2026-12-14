@@ -58,6 +58,29 @@
     Service.RestartSec = 2;
   };
 
+  # AI config audit (~/Dev/bhr-tools/ai-config). The SessionEnd hook only leaves a
+  # marker; this timer runs the audit at 3 am, or at the next boot if the PC was off
+  # (Persistent). Without a marker the script exits at once.
+  systemd.user.services.ai-config-audit = {
+    Unit.Description = "AI config audit";
+    Service = {
+      Type = "oneshot";
+      Environment = "PATH=/etc/profiles/per-user/ben/bin:/run/current-system/sw/bin";
+      ExecStart = "${pkgs.python3}/bin/python3 %h/Dev/bhr-tools/ai-config/tools/audit_lancer.py";
+      TimeoutStartSec = "2h";
+    };
+  };
+  systemd.user.timers.ai-config-audit = {
+    Unit.Description = "AI config audit at night, or after boot if missed";
+    Timer = {
+      OnCalendar = "*-*-* 03:00:00";
+      Persistent = true;
+      # Random wait of up to 15 min, so the catch-up after boot does not slow the login.
+      RandomizedDelaySec = "15min";
+    };
+    Install.WantedBy = [ "timers.target" ];
+  };
+
   # Using udisks2 to automatically mount external drives when pluged
   services.udiskie = {
     enable = true;
