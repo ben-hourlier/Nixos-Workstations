@@ -57,7 +57,8 @@
 
       # --- Global ---
       c = "clear";
-      conf = "code ~/Dev/Nixos-Workstations && exit"; 
+      conf = "code ~/Dev/Nixos-Workstations && exit";
+      refresh = "qs ipc call health refresh";
 
       # --- Git ---
       ga = "git add .";
