@@ -58,30 +58,6 @@
     Service.RestartSec = 2;
   };
 
-  # AI central memory audit (~/Dev/bhr-tools/ai-central-memory). The SessionEnd hook only leaves a
-  # marker; this timer runs the audit at 3 am, or at the next boot if the PC was off
-  # (Persistent). Without a marker the script exits at once. The marker and the lock live in
-  # Sync, so the first PC that runs the audit does it for both, and the other one skips it.
-  systemd.user.services.ai-central-memory-audit = {
-    Unit.Description = "AI central memory audit";
-    Service = {
-      Type = "oneshot";
-      Environment = "PATH=/etc/profiles/per-user/ben/bin:/run/current-system/sw/bin";
-      ExecStart = "${pkgs.python3}/bin/python3 %h/Dev/bhr-tools/ai-central-memory/tools/audit_lancer.py";
-      TimeoutStartSec = "2h";
-    };
-  };
-  systemd.user.timers.ai-central-memory-audit = {
-    Unit.Description = "AI central memory audit at night, or after boot if missed";
-    Timer = {
-      OnCalendar = "*-*-* 03:00:00";
-      Persistent = true;
-      # Random wait of up to 15 min, so the catch-up after boot does not slow the login.
-      RandomizedDelaySec = "15min";
-    };
-    Install.WantedBy = [ "timers.target" ];
-  };
-
   # Using udisks2 to automatically mount external drives when pluged
   services.udiskie = {
     enable = true;
