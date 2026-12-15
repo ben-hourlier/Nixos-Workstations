@@ -58,20 +58,20 @@
     Service.RestartSec = 2;
   };
 
-  # AI config audit (~/Dev/bhr-tools/ai-config). The SessionEnd hook only leaves a
+  # AI central memory audit (~/Dev/bhr-tools/ai-central-memory). The SessionEnd hook only leaves a
   # marker; this timer runs the audit at 3 am, or at the next boot if the PC was off
   # (Persistent). Without a marker the script exits at once.
-  systemd.user.services.ai-config-audit = {
-    Unit.Description = "AI config audit";
+  systemd.user.services.ai-central-memory-audit = {
+    Unit.Description = "AI central memory audit";
     Service = {
       Type = "oneshot";
       Environment = "PATH=/etc/profiles/per-user/ben/bin:/run/current-system/sw/bin";
-      ExecStart = "${pkgs.python3}/bin/python3 %h/Dev/bhr-tools/ai-config/tools/audit_lancer.py";
+      ExecStart = "${pkgs.python3}/bin/python3 %h/Dev/bhr-tools/ai-central-memory/tools/audit_lancer.py";
       TimeoutStartSec = "2h";
     };
   };
-  systemd.user.timers.ai-config-audit = {
-    Unit.Description = "AI config audit at night, or after boot if missed";
+  systemd.user.timers.ai-central-memory-audit = {
+    Unit.Description = "AI central memory audit at night, or after boot if missed";
     Timer = {
       OnCalendar = "*-*-* 03:00:00";
       Persistent = true;
