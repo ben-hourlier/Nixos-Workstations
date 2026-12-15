@@ -60,7 +60,8 @@
 
   # AI central memory audit (~/Dev/bhr-tools/ai-central-memory). The SessionEnd hook only leaves a
   # marker; this timer runs the audit at 3 am, or at the next boot if the PC was off
-  # (Persistent). Without a marker the script exits at once.
+  # (Persistent). Without a marker the script exits at once. The marker and the lock live in
+  # Sync, so the first PC that runs the audit does it for both, and the other one skips it.
   systemd.user.services.ai-central-memory-audit = {
     Unit.Description = "AI central memory audit";
     Service = {
@@ -118,6 +119,9 @@
       /.claude-sync/claude/shell-snapshots
       /.claude-sync/claude/cache
       /.claude-sync/claude/.last-cleanup
+      /.claude-sync/claude/file-history
+      /.claude-sync/claude/backups
+      /.claude-sync/claude/projects-backup-*
     ''} "${config.home.homeDirectory}/Sync/.stignore"
   '';
 }

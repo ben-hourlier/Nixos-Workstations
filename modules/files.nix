@@ -19,6 +19,16 @@
   # The whole Claude config lives in Sync; machine-specific files are excluded in daemons.nix.
   home.file.".claude".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Sync/.claude-sync/claude";
 
+  # The AI rules repo was renamed: move an old clone so the Claude hooks find it.
+  # After that, the hooks keep it up to date with git on each session.
+  home.activation.aiCentralMemory = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    old="${config.home.homeDirectory}/Dev/bhr-tools/ai-config"
+    new="${config.home.homeDirectory}/Dev/bhr-tools/ai-central-memory"
+    if [ -d "$old" ] && [ ! -e "$new" ]; then
+      mv "$old" "$new"
+    fi
+  '';
+
   # Symlink for my portfolio wip
   home.file."Dev/Digital-Brain/01-Projects/wip".source = config.lib.file.mkOutOfStoreSymlink "/home/ben/Dev/Wip/content";
 
