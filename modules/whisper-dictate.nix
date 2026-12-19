@@ -54,7 +54,6 @@ let
       pkgs.libnotify
       pkgs.pipewire
       pkgs.wl-clipboard
-      pkgs.wtype
     ];
     text = ''
       LOG_FILE="/tmp/whisper_dictate.log"
@@ -178,9 +177,12 @@ let
           # Wait for compositor key release to avoid modifier clash with $mainMod
           sleep 0.15
 
-          echo "Injecting Ctrl+V via wtype..."
-          if ! wtype -m logo -m alt -m ctrl -m shift -M ctrl -k v -m ctrl; then
-            notify_err "Failed to inject keystroke via wtype"
+          # Paste through Hyprland, not wtype: wtype uploads its own keymap,
+          # and Chromium/Electron apps (VS Code) read its keycode as Escape,
+          # so Ctrl+V became Ctrl+Esc. sendshortcut uses the real keymap.
+          echo "Injecting Ctrl+V via hyprctl sendshortcut..."
+          if ! hyprctl dispatch sendshortcut "CTRL, V, activewindow"; then
+            notify_err "Failed to inject keystroke via hyprctl"
             exit 1
           fi
 
